@@ -22,16 +22,10 @@
 # This class file is not called directly
 class sqlite::params {
 
-  case $::operatingsystem {
-    ubuntu, debian: {
-      $package = 'sqlite3'
-    }
-    centos, fedora, redhat, oraclelinux: {
-      $package = 'sqlite'
-    }
-    default: {
-      fail("Module ${module_name} is not supported on ${::operatingsystem}")
-    }
+  $package = $facts['os']['family'] ? {
+    'Debian' => 'sqlite3',
+    'RedHat' => 'sqlite',
+    default  => fail("Module ${module_name} is not supported on ${facts['os']['family']}"),
   }
 
   $ensure = 'present'

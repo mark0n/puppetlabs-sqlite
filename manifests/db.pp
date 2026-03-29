@@ -16,20 +16,16 @@
 #  $sqlite_cmd:
 #    The sqlite command for the node's platform.  Defaults to `sqlite3`
 define sqlite::db(
-    $location       = '',
-    $owner          = 'root',
-    $group          = 0,
-    $mode           = '755',
-    $ensure         = present,
-    $sql            = undef,
-    $enforce_sql    = false,
-    $import_timeout = 300,
-    $sqlite_cmd     = 'sqlite3'
+    $location                                  = '',
+    $owner                                     = 'root',
+    $group                                     = 0,
+    $mode                                      = '755',
+    $ensure                                    = present,
+    Variant[String, Array[String], Undef] $sql = undef,
+    $enforce_sql                               = false,
+    $import_timeout                            = 300,
+    $sqlite_cmd                                = 'sqlite3'
   ) {
-
-  if !(is_array($sql) or is_string($sql)) {
-    fail('$sql must be either a string or an array.')
-  }
 
   $sql_inputs = join([$sql], ' ')
 
